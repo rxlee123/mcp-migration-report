@@ -12,9 +12,9 @@ PROTOCOL_VERSION = "2025-06-18"
 
 TOOLS = [
     {"name": "diff_mcp_manifests", "description": "Compare two MCP tools/list manifests and classify compatibility changes.",
-     "inputSchema": {"type": "object", "properties": {"before": {"type": "object", "description": "Old manifest, tools/list result, or array."}, "after": {"type": "object", "description": "New manifest, tools/list result, or array."}, "rename_threshold": {"type": "number", "description": "Rename similarity threshold (default 0.75)."}}, "required": ["before", "after"]}},
+     "inputSchema": {"type": "object", "properties": {"before": {"type": ["object", "array"], "description": "Old manifest, tools/list result, or array of tool definitions."}, "after": {"type": ["object", "array"], "description": "New manifest, tools/list result, or array of tool definitions."}, "rename_threshold": {"type": "number", "description": "Rename similarity threshold (default 0.75)."}}, "required": ["before", "after"], "additionalProperties": False}, "annotations": {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}},
     {"name": "generate_migration_checklist", "description": "Generate an actionable checklist from two MCP tools/list manifests.",
-     "inputSchema": {"type": "object", "properties": {"before": {"type": "object"}, "after": {"type": "object"}, "rename_threshold": {"type": "number"}}, "required": ["before", "after"]}},
+     "inputSchema": {"type": "object", "properties": {"before": {"type": ["object", "array"], "description": "Old manifest, tools/list result, or array of tool definitions."}, "after": {"type": ["object", "array"], "description": "New manifest, tools/list result, or array of tool definitions."}, "rename_threshold": {"type": "number", "description": "Rename similarity threshold from 0 to 1 (default 0.75)."}}, "required": ["before", "after"], "additionalProperties": False}, "annotations": {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}},
 ]
 
 
