@@ -1,0 +1,91 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "tools": [
+      {
+        "name": "search_issues",
+        "description": "Search issues in a project by text query. Returns up to `limit` matches.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project": {"type": "string", "description": "Project key, e.g. WEB."},
+            "query": {"type": "string", "description": "Free-text query."},
+            "state": {"type": "string", "enum": ["open", "closed", "all"], "default": "open"},
+            "limit": {"type": "integer", "minimum": 1, "maximum": 100, "default": 25},
+            "include_archived": {"type": "boolean", "description": "Also search archived projects."}
+          },
+          "required": ["project", "query"]
+        },
+        "annotations": {"readOnlyHint": true}
+      },
+      {
+        "name": "create_issue",
+        "description": "Create a new issue in a project.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project": {"type": "string"},
+            "title": {"type": "string", "maxLength": 255},
+            "body": {"type": "string"},
+            "priority": {"type": "string", "enum": ["low", "medium", "high", "urgent"]},
+            "labels": {"type": "array", "items": {"type": "string"}},
+            "due": {"type": "string", "description": "Due date."}
+          },
+          "required": ["project", "title"]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {"type": "string"},
+            "url": {"type": "string"},
+            "number": {"type": "integer"}
+          },
+          "required": ["id", "url", "number"]
+        }
+      },
+      {
+        "name": "get_issue",
+        "description": "Fetch one issue by its number.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project": {"type": "string"},
+            "number": {"type": ["integer", "string"]}
+          },
+          "required": ["project", "number"]
+        },
+        "annotations": {"readOnlyHint": true}
+      },
+      {
+        "name": "close_issue",
+        "description": "Close an issue with an optional comment.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project": {"type": "string"},
+            "number": {"type": "integer"},
+            "comment": {"type": "string"}
+          },
+          "required": ["project", "number"]
+        },
+        "annotations": {"destructiveHint": false}
+      },
+      {
+        "name": "list_projects",
+        "description": "List projects visible to the current token.",
+        "inputSchema": {"type": "object", "properties": {"page": {"type": "integer", "minimum": 1}}},
+        "annotations": {"readOnlyHint": true}
+      },
+      {
+        "name": "export_csv",
+        "description": "Export matching issues to a CSV string.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {"project": {"type": "string"}, "query": {"type": "string"}},
+          "required": ["project"]
+        }
+      }
+    ]
+  }
+}

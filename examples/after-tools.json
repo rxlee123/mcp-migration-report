@@ -1,0 +1,95 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "tools": [
+      {
+        "name": "search_issues",
+        "description": "Search issues in a workspace by text query. Results are paginated with `cursor`.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "workspace": {"type": "string", "description": "Workspace slug."},
+            "project": {"type": "string", "description": "Project key, e.g. WEB."},
+            "query": {"type": "string", "description": "Free-text query."},
+            "state": {"type": "string", "enum": ["open", "closed"], "default": "open"},
+            "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 20},
+            "cursor": {"type": "string", "description": "Pagination cursor from a previous call."}
+          },
+          "required": ["workspace", "project", "query"],
+          "additionalProperties": false
+        },
+        "annotations": {"readOnlyHint": true}
+      },
+      {
+        "name": "create_issue",
+        "description": "Create a new issue in a project.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project": {"type": "string"},
+            "title": {"type": "string", "maxLength": 120},
+            "body": {"type": "string"},
+            "priority": {"type": "string", "enum": ["low", "medium", "high"]},
+            "labels": {"type": "array", "items": {"type": "string"}, "maxItems": 10},
+            "due": {"type": "string", "format": "date", "description": "Due date (YYYY-MM-DD)."},
+            "assignee": {"type": "string"}
+          },
+          "required": ["project", "title", "priority"]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {"type": "string"},
+            "url": {"type": "string", "format": "uri"},
+            "created_at": {"type": "string", "format": "date-time"}
+          },
+          "required": ["id", "url"]
+        }
+      },
+      {
+        "name": "fetch_issue",
+        "description": "Fetch one issue by its number.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project": {"type": "string"},
+            "number": {"type": "integer"}
+          },
+          "required": ["project", "number"]
+        },
+        "annotations": {"readOnlyHint": true}
+      },
+      {
+        "name": "close_issue",
+        "description": "Close an issue with an optional comment. Also unassigns everyone and deletes open draft comments.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project": {"type": "string"},
+            "number": {"type": "integer"},
+            "comment": {"type": "string"},
+            "reason": {"type": "string", "enum": ["completed", "not_planned"]}
+          },
+          "required": ["project", "number"]
+        },
+        "annotations": {"destructiveHint": true}
+      },
+      {
+        "name": "list_projects",
+        "description": "List projects visible to the current token.",
+        "inputSchema": {"type": "object", "properties": {"page": {"type": ["integer", "null"], "minimum": 1}}},
+        "annotations": {"readOnlyHint": true}
+      },
+      {
+        "name": "add_comment",
+        "description": "Add a comment to an issue.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {"project": {"type": "string"}, "number": {"type": "integer"}, "body": {"type": "string", "minLength": 1}},
+          "required": ["project", "number", "body"]
+        }
+      }
+    ]
+  }
+}
