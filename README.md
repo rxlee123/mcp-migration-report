@@ -1,5 +1,7 @@
 # mcp-migration-report
 
+<img src="assets/logo-400.png" alt="mcp-migration-report logo" width="96" height="96">
+
 [![CI](https://github.com/rxlee123/mcp-migration-report/actions/workflows/ci.yml/badge.svg)](https://github.com/rxlee123/mcp-migration-report/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
