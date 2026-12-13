@@ -16,6 +16,15 @@ def test_stdio_tools_list_and_diff():
     assert proc.returncode == 0
     replies = [json.loads(line) for line in proc.stdout.splitlines()]
     assert len(replies) == 4
+    init = replies[0]['result']
+    assert init['protocolVersion'] == '2025-06-18'
+    assert init['capabilities']['tools']['listChanged'] is False
+    assert init['serverInfo']['version'] == '1.0.4'
+    for reply in replies[2:]:
+        result = reply['result']
+        assert result['isError'] is False
+        assert isinstance(result['structuredContent'], dict)
+        assert result['structuredContent'] == json.loads(result['content'][0]['text'])
     assert {tool["name"] for tool in replies[1]["result"]["tools"]} == {"diff_mcp_manifests", "generate_migration_checklist"}
     assert replies[2]["result"]["structuredContent"]["summary"]["breaking"] == 1
     assert replies[3]["result"]["structuredContent"]["checklist"][0]["kind"] == "required-parameter-added"

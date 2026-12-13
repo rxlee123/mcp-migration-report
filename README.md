@@ -23,7 +23,7 @@ Deploy or inspect the server from its Glama listing, or try it without installin
 ## Install
 
 ```bash
-pip install git+https://github.com/rxlee123/mcp-migration-report.git@v1.0.3
+pip install git+https://github.com/rxlee123/mcp-migration-report.git@v1.0.4
 # or from source
 pip install git+https://github.com/rxlee123/mcp-migration-report@v1
 ```
@@ -37,7 +37,7 @@ Official MCP Registry ID: `io.github.rxlee123/mcp-migration-report`.
 Run the published zero-dependency server with Docker:
 
 ```bash
-docker run --rm -i ghcr.io/rxlee123/mcp-migration-report:1.0.3
+docker run --rm -i ghcr.io/rxlee123/mcp-migration-report:1.0.4
 ```
 
 It exposes `diff_mcp_manifests` and `generate_migration_checklist` through stdio JSON-RPC.
@@ -105,7 +105,7 @@ Nested object properties (`opts.mode`) and array items (`tags[]`) are compared r
 ## GitHub Actions
 
 ```yaml
-- run: pip install git+https://github.com/rxlee123/mcp-migration-report.git@v1.0.3
+- run: pip install git+https://github.com/rxlee123/mcp-migration-report.git@v1.0.4
 - run: mcp-migration-report baseline/tools.json build/tools.json --html migration-report.html --markdown "$GITHUB_STEP_SUMMARY"
 - uses: actions/upload-artifact@v4
   if: always()

@@ -5,10 +5,11 @@ import json
 import sys
 from typing import Any
 
+from . import __version__
 from .diff import compare
 from .loader import extract_tools
 
-PROTOCOL_VERSION = "2025-06-18"
+PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 
 TOOLS = [
     {"name": "diff_mcp_manifests", "description": "Compare two MCP tools/list manifests and classify compatibility changes.",
@@ -38,19 +39,28 @@ def _reply(message: dict[str, Any]) -> dict[str, Any] | None:
     if method == "notifications/initialized":
         return None
     if method == "initialize":
-        return {"jsonrpc": "2.0", "id": ident, "result": {"protocolVersion": params.get("protocolVersion", PROTOCOL_VERSION), "capabilities": {"tools": {}}, "serverInfo": {"name": "mcp-migration-report", "version": "1.0.1"}}}
+        requested = params.get("protocolVersion")
+        return {"jsonrpc": "2.0", "id": ident, "result": {
+            "protocolVersion": requested if requested in PROTOCOLS else PROTOCOLS[0],
+            "capabilities": {"tools": {"listChanged": False}},
+            "serverInfo": {"name": "mcp-migration-report", "version": __version__},
+        }}
     if method == "ping":
         return {"jsonrpc": "2.0", "id": ident, "result": {}}
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": ident, "result": {"tools": TOOLS}}
     if method == "tools/call":
+        name = params.get("name")
+        if name not in [t["name"] for t in TOOLS]:
+            return {"jsonrpc": "2.0", "id": ident, "error": {"code": -32602, "message": "Unknown tool"}}
         try:
-            name = params["name"]
-            if name not in {t["name"] for t in TOOLS}:
-                raise ValueError(f"Unknown tool: {name}")
             return {"jsonrpc": "2.0", "id": ident, "result": _result(name, params.get("arguments") or {})}
         except Exception as exc:
-            return {"jsonrpc": "2.0", "id": ident, "result": {"content": [{"type": "text", "text": str(exc)}], "isError": True}}
+            data = {"error": str(exc)}
+            return {"jsonrpc": "2.0", "id": ident, "result": {
+                "content": [{"type": "text", "text": json.dumps(data)}],
+                "structuredContent": data, "isError": True,
+            }}
     return {"jsonrpc": "2.0", "id": ident, "error": {"code": -32601, "message": f"Method not found: {method}"}}
 
 

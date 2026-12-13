@@ -2,5 +2,9 @@
   "$schema": "https://glama.ai/mcp/schemas/server.json",
   "maintainers": [
     "rxlee123"
-  ]
+  ],
+  "name": "mcp-migration-report",
+  "description": "Offline MCP tools/list compatibility diff and migration checklist server",
+  "repository": "https://github.com/rxlee123/mcp-migration-report",
+  "license": "MIT"
 }

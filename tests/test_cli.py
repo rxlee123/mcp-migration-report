@@ -105,7 +105,7 @@ def test_unwritable_output_exit_1(tmp_path, files):
 def test_version(capsys):
     with pytest.raises(SystemExit) as exc:
         main(["--version"])
-    assert exc.value.code == 0 and "1.0.3" in capsys.readouterr().out
+    assert exc.value.code == 0 and "1.0.4" in capsys.readouterr().out
 
 
 def test_module_entrypoint_subprocess(files):
