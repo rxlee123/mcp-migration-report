@@ -24,6 +24,18 @@ pip install git+https://github.com/rxlee123/mcp-migration-report@v1
 
 Python 3.10+. No runtime dependencies.
 
+## MCP server (stdio)
+
+Official MCP Registry ID: `io.github.rxlee123/mcp-migration-report`.
+
+Run the published zero-dependency server with Docker:
+
+```bash
+docker run --rm -i ghcr.io/rxlee123/mcp-migration-report:1.0.1
+```
+
+It exposes `diff_mcp_manifests` and `generate_migration_checklist` through stdio JSON-RPC.
+
 ## Usage
 
 ```bash
