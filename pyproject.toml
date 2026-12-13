@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcp-migration-report"
-version = "1.0.2"
+version = "1.0.3"
 description = "Zero-dependency CLI that diffs two MCP tools/list exports, classifies breaking changes, and writes an offline HTML migration report and Markdown PR comment."
 readme = "README.md"
 license = "MIT"

@@ -4,5 +4,6 @@ LABEL org.opencontainers.image.source="https://github.com/rxlee123/mcp-migration
 WORKDIR /app
 COPY pyproject.toml README.md LICENSE ./
 COPY src ./src
-RUN pip install --no-cache-dir --no-deps .
+RUN pip install --no-cache-dir --no-deps . && adduser --disabled-password --gecos "" mcp && chown -R mcp:mcp /app
+USER mcp
 ENTRYPOINT ["mcp-migration-mcp"]
