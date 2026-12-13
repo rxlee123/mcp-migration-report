@@ -19,7 +19,7 @@ def test_stdio_tools_list_and_diff():
     init = replies[0]['result']
     assert init['protocolVersion'] == '2025-06-18'
     assert init['capabilities']['tools']['listChanged'] is False
-    assert init['serverInfo']['version'] == '1.0.4'
+    assert init['serverInfo']['version'] == '1.0.5'
     for reply in replies[2:]:
         result = reply['result']
         assert result['isError'] is False

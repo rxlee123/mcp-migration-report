@@ -25,7 +25,7 @@ Deploy or inspect the server from its Glama listing, or try it without installin
 ## Install
 
 ```bash
-pip install git+https://github.com/rxlee123/mcp-migration-report.git@v1.0.4
+pip install git+https://github.com/rxlee123/mcp-migration-report.git@v1.0.5
 # or from source
 pip install git+https://github.com/rxlee123/mcp-migration-report@v1
 ```
@@ -39,10 +39,20 @@ Official MCP Registry ID: `io.github.rxlee123/mcp-migration-report`.
 Run the published zero-dependency server with Docker:
 
 ```bash
-docker run --rm -i ghcr.io/rxlee123/mcp-migration-report:1.0.4
+docker run --rm -i ghcr.io/rxlee123/mcp-migration-report:1.0.5
 ```
 
 It exposes `diff_mcp_manifests` and `generate_migration_checklist` through stdio JSON-RPC.
+
+## Try the tools over stdio
+
+The upgrade removes `list_recent` and makes `search.query` required. Review all changes with `diff_mcp_manifests` or follow the actions in `generate_migration_checklist` to update the client. Both tools accept wrapped results and raw arrays. Rename similarity uses a 0–1 scale and defaults to 0.75.
+
+Run these [sample requests](examples/calls.jsonl) from the repository root. Each line contains a complete `tools/call` with arguments you can reuse after initialization.
+
+```sh
+PYTHONPATH=src python -m mcp_migration_report.mcp < examples/calls.jsonl
+```
 
 ## Usage
 
@@ -107,7 +117,7 @@ Nested object properties (`opts.mode`) and array items (`tags[]`) are compared r
 ## GitHub Actions
 
 ```yaml
-- run: pip install git+https://github.com/rxlee123/mcp-migration-report.git@v1.0.4
+- run: pip install git+https://github.com/rxlee123/mcp-migration-report.git@v1.0.5
 - run: mcp-migration-report baseline/tools.json build/tools.json --html migration-report.html --markdown "$GITHUB_STEP_SUMMARY"
 - uses: actions/upload-artifact@v4
   if: always()
