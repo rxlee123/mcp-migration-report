@@ -58,6 +58,8 @@ Run these [sample requests](examples/calls.jsonl) from the repository root. Each
 PYTHONPATH=src python -m mcp_migration_report.mcp < examples/calls.jsonl
 ```
 
+Run the [MCP Stdio Health Probe CLI](https://gist.github.com/rxlee123/e3f600e66ce439f06cbd54da51618377) on each version to compare cold-start and `tools/list` latency alongside the manifest diff.
+
 To compare `tools/list` exchanges before and after an upgrade, inspect each session in the [MCP JSON-RPC Debugger](https://rxlee123.github.io/tools/mcp-jsonrpc-debugger.html) or [lint its JSONL trace offline with Python](https://gist.github.com/rxlee123/b56d9a56025f1196ecb3f33c78b92141).
 
 ## Usage
