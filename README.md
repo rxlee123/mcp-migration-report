@@ -58,6 +58,8 @@ Run these [sample requests](examples/calls.jsonl) from the repository root. Each
 PYTHONPATH=src python -m mcp_migration_report.mcp < examples/calls.jsonl
 ```
 
+To compare `tools/list` exchanges before and after an upgrade, inspect each session in the [MCP JSON-RPC Debugger](https://rxlee123.github.io/tools/mcp-jsonrpc-debugger.html) or [lint its JSONL trace offline with Python](https://gist.github.com/rxlee123/b56d9a56025f1196ecb3f33c78b92141).
+
 ## Usage
 
 ```bash
