@@ -16,6 +16,10 @@ Compare two MCP `tools/list` exports and find out what breaks before your client
 
 Open the [sample report](examples/sample-migration-report.html) (download it and open locally) generated from the synthetic [before](examples/before-tools.json) and [after](examples/after-tools.json) fixtures, or read the [sample PR comment](examples/sample-pr-comment.md).
 
+## Try the browser validator
+
+Before comparing versions, check either manifest with the free [MCP Manifest Validator](https://rxlee123.github.io/tools/mcp-manifest-validator.html) — it runs in your browser with no upload or account.
+
 ## Glama listing
 
 [![rxlee123/mcp-migration-report MCP server](https://glama.ai/mcp/servers/rxlee123/mcp-migration-report/badges/score.svg)](https://glama.ai/mcp/servers/rxlee123/mcp-migration-report)
