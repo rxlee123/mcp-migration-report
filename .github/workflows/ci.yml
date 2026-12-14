@@ -11,6 +11,19 @@ permissions:
   contents: read
 
 jobs:
+  docker-stdio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --network=none -t migration:test .
+      - name: Check offline stdio discovery
+        run: |
+          docker run --rm -i --network=none migration:test > replies.jsonl <<'EOF'
+          {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"smoke","version":"1"}}}
+          {"jsonrpc":"2.0","method":"notifications/initialized"}
+          {"jsonrpc":"2.0","id":2,"method":"tools/list"}
+          EOF
+          jq -es 'length == 2 and .[0].result.serverInfo.name == "mcp-migration-report" and (.[1].result.tools | length >= 2)' replies.jsonl
   test:
     runs-on: ubuntu-latest
     strategy:
