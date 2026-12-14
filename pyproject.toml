@@ -23,8 +23,9 @@ dependencies = []
 test = ["pytest>=8"]
 
 [project.urls]
-Homepage = "https://github.com/rxlee123/mcp-migration-report"
+Homepage = "https://rxlee123.github.io/tools/mcp-migration-diff.html"
 Repository = "https://github.com/rxlee123/mcp-migration-report"
+Documentation = "https://github.com/rxlee123/mcp-migration-report#readme"
 
 [project.scripts]
 mcp-migration-report = "mcp_migration_report.cli:main"
